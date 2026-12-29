@@ -77,8 +77,10 @@
     <string name="appearance_system_detail">Светлое или тёмное, как на телефоне</string>
     <string name="appearance_light">Всегда светлое</string>
     <string name="appearance_dark">Всегда тёмное</string>
-    <string name="accent_group">Цвет акцента</string>
+    <string name="accent_group">Тема</string>
     <string name="accent_default">По умолчанию</string>
+    <string name="accent_mono">Чёрно-белая</string>
+    <string name="accent_red">Красная</string>
     <string name="accent_blue">Синий</string>
     <string name="accent_indigo">Индиго</string>
     <string name="accent_purple">Фиолетовый</string>

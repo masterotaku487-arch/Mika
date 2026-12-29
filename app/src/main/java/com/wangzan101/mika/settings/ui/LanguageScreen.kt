@@ -38,6 +38,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -160,14 +162,17 @@ fun LanguageScreen(language: AppLanguage, onLanguage: (AppLanguage) -> Unit, onB
 }
 
 /** 强调色:一排色块,点一下就换;选中的套一圈环、里面打勾,下面写它的名字。 */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AccentSwatches(selected: ThemeAccent, enabled: Boolean, onPick: (ThemeAccent) -> Unit) {
     val c = MikaTheme.colors
     val dark = c.isDark
     Column(Modifier.fillMaxWidth().focusHighlightTarget(SettingsFocusKey.ACCENT_COLOR).alpha(if (enabled) 1f else 0.4f)) {
-        Row(
+        // 色块多,窄屏一行放不下,放不下就换行
+        FlowRow(
             Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ThemeAccent.entries.forEach { a ->
                 val on = a == selected
@@ -182,13 +187,13 @@ private fun AccentSwatches(selected: ThemeAccent, enabled: Boolean, onPick: (The
                         .testTag("accent-${a.name.lowercase()}"),
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (on) Icon(MikaIcons.Check, null, Modifier.size(16.dp), tint = Color.White)
+                    if (on) Icon(MikaIcons.Check, null, Modifier.size(16.dp), tint = accentTone(a, dark).second)
                 }
             }
         }
         val name = accentLabel(selected)
         Text(
-            if (selected == ThemeAccent.Blue) "$name · ${stringResource(R.string.accent_default)}" else name,
+            if (selected == ThemeAccent.Mono) "$name · ${stringResource(R.string.accent_default)}" else name,
             Modifier.padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
             style = MikaType.Caption, color = c.ink3,
         )

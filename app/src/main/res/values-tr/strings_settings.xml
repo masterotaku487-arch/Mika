@@ -77,8 +77,10 @@
     <string name="appearance_system_detail">Telefon hangisindeyse açık veya koyu</string>
     <string name="appearance_light">Her zaman açık</string>
     <string name="appearance_dark">Her zaman koyu</string>
-    <string name="accent_group">Vurgu rengi</string>
+    <string name="accent_group">Tema</string>
     <string name="accent_default">Varsayılan</string>
+    <string name="accent_mono">Siyah beyaz</string>
+    <string name="accent_red">Kırmızı</string>
     <string name="accent_blue">Mavi</string>
     <string name="accent_indigo">Çivit</string>
     <string name="accent_purple">Mor</string>

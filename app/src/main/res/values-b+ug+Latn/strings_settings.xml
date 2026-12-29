@@ -77,8 +77,10 @@
     <string name="appearance_system_detail">Tëlëfon yoruq halette bolsa yoruq, qarangghu halette bolsa qarangghu bolidu</string>
     <string name="appearance_light">Hemishe yoruq</string>
     <string name="appearance_dark">Hemishe qarangghu</string>
-    <string name="accent_group">Gewdilendürüsh renggi</string>
+    <string name="accent_group">Uslub</string>
     <string name="accent_default">Köngüldiki</string>
+    <string name="accent_mono">Aq-qara</string>
+    <string name="accent_red">Qizil</string>
     <string name="accent_blue">Kök</string>
     <string name="accent_indigo">Nil kök</string>
     <string name="accent_purple">Binepshe</string>

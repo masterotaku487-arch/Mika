@@ -1,3 +1,7 @@
+> **Versão em português (pt-BR)** de [wangzan101/Mika](https://github.com/wangzan101/Mika), licença Apache-2.0.
+> Alterações: app abre em português do Brasil, tema padrão preto e branco, tema vermelho, atualizações por este repositório.
+> APKs em [Releases](https://github.com/masterotaku487-arch/Mika/releases).
+
 <div align="center">
 
 <img src="docs/media/logo.png" alt="Mika" width="88" />

@@ -16,7 +16,7 @@
         <item quantity="other">%1$d provedores</item>
     </plurals>
     <string name="models_add_provider">Adicionar provedor</string>
-    <string name="models_key_note">As chaves de API ficam guardadas só neste celular, criptografadas.</string>
+    <string name="models_key_note">As chaves de API ficam salvas só neste celular, criptografadas.</string>
     <string name="models_main_add_first">Adicione um provedor primeiro</string>
     <string name="models_main_pick">Toque para escolher</string>
     <string name="models_same_as_main">Usar o modelo principal</string>
@@ -165,7 +165,7 @@
     <string name="signin_xai_403_link">Aparece 403?</string>
     <string name="signin_openrouter_title">Entrar com o OpenRouter</string>
     <string name="signin_openrouter_body">Aprove no OpenRouter; o uso sai do seu saldo do OpenRouter.</string>
-    <string name="signin_openrouter_note">A chave fica guardada, criptografada, só neste telefone.</string>
+    <string name="signin_openrouter_note">A chave fica salva, criptografada, só neste celular.</string>
     <string name="signin_openrouter_authorize">Autorizar no OpenRouter</string>
     <string name="signin_openrouter_waiting">Aprove no navegador e depois volte ao Mika.</string>
     <string name="signin_openrouter_manage">Abrir a página de chaves do OpenRouter</string>
@@ -222,7 +222,7 @@
     <string name="voice_testing">Gerando a frase de teste…</string>
     <string name="voice_test_ok">Reproduzindo a frase de teste.</string>
     <string name="voice_test_failed">O teste falhou: %1$s</string>
-    <string name="voice_footer">Ao serem lidas, as respostas são enviadas ao serviço de voz. A leitura automática e falar por conta própria estão desativadas por predefinição.</string>
+    <string name="voice_footer">Ao serem lidas, as respostas são enviadas ao serviço de voz. A leitura automática e falar por conta própria vêm desativadas por padrão.</string>
     <string name="tool_speak">Falar</string>
     <string name="voice_playing">Falando…</string>
     <string name="voice_loading">Preparando a voz…</string>

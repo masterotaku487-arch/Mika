@@ -10,15 +10,17 @@ import org.junit.Test
 
 /** 强调色只换强调色那三项;每种颜色上的字不比默认蓝色难认,放在页面上也看得清。 */
 class AccentPaletteTest {
-    @Test fun blueIsTheExistingPalette() {
-        assertSame(LightColors, palette(dark = false, accent = ThemeAccent.Blue))
-        assertSame(DarkColors, palette(dark = true, accent = ThemeAccent.Blue))
+    @Test fun monoAndRedAreWholePalettes() {
+        assertSame(LightColors, palette(dark = false, accent = ThemeAccent.Mono))
+        assertSame(DarkColors, palette(dark = true, accent = ThemeAccent.Mono))
+        assertSame(RedLightColors, palette(dark = false, accent = ThemeAccent.Red))
+        assertSame(RedDarkColors, palette(dark = true, accent = ThemeAccent.Red))
     }
 
     @Test fun otherAccentsOnlyReplaceAccentColors() {
         for (dark in listOf(false, true)) {
             val base = if (dark) DarkColors else LightColors
-            for (accent in ThemeAccent.entries) {
+            for (accent in ThemeAccent.entries - ThemeAccent.Red) {
                 val c = palette(dark, accent)
                 val (color, on) = accentTone(accent, dark)
                 assertEquals(color, c.accent)

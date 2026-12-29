@@ -77,8 +77,10 @@
     <string name="appearance_system_detail">スマホの設定に合わせて、ライトまたはダーク</string>
     <string name="appearance_light">常にライト</string>
     <string name="appearance_dark">常にダーク</string>
-    <string name="accent_group">アクセントカラー</string>
+    <string name="accent_group">テーマ</string>
     <string name="accent_default">デフォルト</string>
+    <string name="accent_mono">白黒</string>
+    <string name="accent_red">赤</string>
     <string name="accent_blue">ブルー</string>
     <string name="accent_indigo">インディゴ</string>
     <string name="accent_purple">パープル</string>

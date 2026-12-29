@@ -7,7 +7,7 @@
     <string name="persona_prompt_hint">Tom, comprimento, redação, formatação…</string>
     <string name="persona_counter">%1$d caracteres</string>
     <string name="persona_prompt_too_long">As instruções são demasiado longas (máx. %1$d caracteres).</string>
-    <string name="persona_save_failed">Não foi possível guardar a persona.</string>
+    <string name="persona_save_failed">Não foi possível salvar a persona.</string>
     <string name="persona_style_base">Estilo e tom base</string>
     <string name="persona_base_crisp">Direto</string>
     <string name="persona_base_warm">Amigável</string>

@@ -23,7 +23,7 @@ import com.wangzan101.mika.core.miniapp.MiniAppStore
 object MiniAppShortcuts {
     private const val TAG = "MiniAppShortcuts"
     internal const val ICON_PX = 192
-    private const val ACCENT = 0xFF0A7CFF.toInt()
+    private const val ACCENT = 0xFF111111.toInt()
 
     /** 快捷方式的编号:`miniapp:<id>`,同一个小应用每次都一样。 */
     fun shortcutId(appId: String): String = "miniapp:$appId"

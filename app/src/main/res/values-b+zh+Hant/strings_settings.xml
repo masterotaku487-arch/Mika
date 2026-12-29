@@ -77,8 +77,10 @@
     <string name="appearance_system_detail">手機是淺色就淺色，深色就深色</string>
     <string name="appearance_light">一直淺色</string>
     <string name="appearance_dark">一直深色</string>
-    <string name="accent_group">強調色</string>
+    <string name="accent_group">主題色</string>
     <string name="accent_default">預設</string>
+    <string name="accent_mono">黑白</string>
+    <string name="accent_red">紅色</string>
     <string name="accent_blue">藍色</string>
     <string name="accent_indigo">靛藍</string>
     <string name="accent_purple">紫色</string>

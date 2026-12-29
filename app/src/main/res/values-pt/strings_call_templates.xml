@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="call_templates_title">Modelos de chamada</string>
-    <string name="call_templates_intro">Guarde os tipos de chamada que você faz com frequência. Na página de chamada, escolha um para preencher o objetivo e ajuste para esta chamada. Você também pode pedir à Mika que ligue usando um modelo pelo nome.</string>
+    <string name="call_templates_intro">Salve os tipos de chamada que você faz com frequência. Na página de chamada, escolha um para preencher o objetivo e ajuste para esta chamada. Você também pode pedir à Mika que ligue usando um modelo pelo nome.</string>
     <string name="call_templates_add">Novo modelo</string>
     <string name="call_templates_edit">Editar modelo</string>
     <string name="call_templates_name">Nome</string>

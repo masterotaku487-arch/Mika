@@ -77,8 +77,10 @@
     <string name="appearance_system_detail">Terang atau gelap, mengikuti mode ponsel</string>
     <string name="appearance_light">Selalu terang</string>
     <string name="appearance_dark">Selalu gelap</string>
-    <string name="accent_group">Warna aksen</string>
+    <string name="accent_group">Tema</string>
     <string name="accent_default">Bawaan</string>
+    <string name="accent_mono">Hitam putih</string>
+    <string name="accent_red">Merah</string>
     <string name="accent_blue">Biru</string>
     <string name="accent_indigo">Nila</string>
     <string name="accent_purple">Ungu</string>

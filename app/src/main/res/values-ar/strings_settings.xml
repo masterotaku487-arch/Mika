@@ -77,8 +77,10 @@
     <string name="appearance_system_detail">فاتح أو داكن، وفقًا لوضع الهاتف</string>
     <string name="appearance_light">فاتح دائمًا</string>
     <string name="appearance_dark">داكن دائمًا</string>
-    <string name="accent_group">لون التمييز</string>
+    <string name="accent_group">السمة</string>
     <string name="accent_default">الافتراضي</string>
+    <string name="accent_mono">أبيض وأسود</string>
+    <string name="accent_red">أحمر</string>
     <string name="accent_blue">أزرق</string>
     <string name="accent_indigo">نيلي</string>
     <string name="accent_purple">بنفسجي</string>

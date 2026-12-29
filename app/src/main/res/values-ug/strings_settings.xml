@@ -77,8 +77,10 @@
     <string name="appearance_system_detail">تېلېفون يورۇق ھالەتتە بولسا يورۇق، قاراڭغۇ ھالەتتە بولسا قاراڭغۇ بولىدۇ</string>
     <string name="appearance_light">ھەمىشە يورۇق</string>
     <string name="appearance_dark">ھەمىشە قاراڭغۇ</string>
-    <string name="accent_group">گەۋدىلەندۈرۈش رەڭگى</string>
+    <string name="accent_group">ئۇسلۇب</string>
     <string name="accent_default">كۆڭۈلدىكى</string>
+    <string name="accent_mono">ئاق-قارا</string>
+    <string name="accent_red">قىزىل</string>
     <string name="accent_blue">كۆك</string>
     <string name="accent_indigo">نىل كۆك</string>
     <string name="accent_purple">بىنەپشە</string>

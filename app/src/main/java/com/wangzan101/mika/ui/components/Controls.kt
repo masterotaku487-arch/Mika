@@ -32,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -120,7 +121,8 @@ fun MikaSwitch(
     // 关着时底色比一般的浅灰块深一倍:白圆钮在白卡片上也看得出是个关着的开关
     val off = c.greySoft.copy(alpha = c.greySoft.alpha * 2f)
     val track by animateColorAsState(if (checked) on else off, MikaMotion.switch(reduce), label = "switch-track")
-    val thumb = if (plain && c.isDark && checked) c.surface else c.thumb
+    // 深色下打开的底色很浅(黑白主题是白色)时,圆钮换成深色,不然看不见
+    val thumb = if (checked && c.isDark && (plain || on.luminance() > 0.6f)) c.surface else c.thumb
     val ring = c.floatShadow.copy(alpha = 0.12f)
     Box(
         modifier

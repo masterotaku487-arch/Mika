@@ -91,7 +91,7 @@
     <string name="miniapp_version_no_snapshot">Não é possível voltar a esta versão: as tabelas são diferentes e não há instantâneo de dados daquela época.</string>
     <string name="miniapp_version_failed">Não foi possível trocar de versão</string>
     <string name="miniapp_log_empty">Nenhuma alteração registrada ainda.</string>
-    <string name="miniapp_log_note">As últimas 100 alterações; o registro fica guardado por 30 dias.</string>
+    <string name="miniapp_log_note">As últimas 100 alterações; o registro fica salvo por 30 dias.</string>
     <string name="miniapp_log_by_you">Você</string>
     <string name="miniapp_log_by_mika">Mika</string>
     <string name="miniapp_log_by_computer">Computador</string>
@@ -119,14 +119,14 @@
     <string name="miniapp_import_invalid">Este miniapp tem problemas e não pode ser adicionado</string>
     <string name="miniapp_import_source_file">De um arquivo</string>
     <string name="miniapp_import_source_directory">Do diretório</string>
-    <string name="miniapp_import_section_tables">Dados que guarda</string>
+    <string name="miniapp_import_section_tables">Dados que salva</string>
     <string name="miniapp_import_section_uses">O que pode fazer</string>
     <string name="miniapp_import_use_net">Acessar a internet</string>
     <string name="miniapp_import_use_ai">Usar IA</string>
     <string name="miniapp_import_use_task">Passar tarefas para a Mika</string>
     <string name="miniapp_import_use_script">Executar scripts</string>
     <string name="miniapp_import_use_notifications">Ler notificações (precisa de acesso às notificações)</string>
-    <string name="miniapp_import_uses_none">Só guarda os próprios dados</string>
+    <string name="miniapp_import_uses_none">Só salva os próprios dados</string>
     <string name="miniapp_import_section_feeds">Fontes de dados (todas desligadas até você ativar)</string>
     <string name="miniapp_import_section_goals">O que pede à Mika</string>
     <string name="miniapp_import_section_package">Pacote</string>

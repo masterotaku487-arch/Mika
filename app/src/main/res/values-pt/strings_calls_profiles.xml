@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="calls_voice_service">Serviço de voz em tempo real</string>
-    <string name="calls_voice_profiles_intro">Guarde várias configurações de voz em tempo real. Chamadas recebidas e efetuadas usam a configuração padrão, mas cada chamada efetuada pode usar outra.</string>
+    <string name="calls_voice_profiles_intro">Salve várias configurações de voz em tempo real. Chamadas recebidas e feitas usam a configuração padrão, mas cada chamada feita pode usar outra.</string>
     <string name="calls_voice_selected">Configuração padrão atual</string>
     <string name="calls_voice_status_untested">Teste de conexão necessário</string>
     <string name="calls_voice_status_tested">Conexão testada</string>

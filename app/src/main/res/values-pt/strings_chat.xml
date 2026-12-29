@@ -72,7 +72,7 @@
     <string name="drawer_browser">Navegador</string>
     <string name="drawer_all_features">Mais</string>
     <string name="drawer_nav_pinned_hint">Mostrar na barra lateral</string>
-    <string name="drawer_nav_more_hint">Guardado em Mais</string>
+    <string name="drawer_nav_more_hint">Salvo em Mais</string>
     <string name="drawer_nav_move_up">Mover para cima</string>
     <string name="drawer_nav_move_down">Mover para baixo</string>
     <string name="drawer_nav_pin">Mostrar na barra lateral</string>

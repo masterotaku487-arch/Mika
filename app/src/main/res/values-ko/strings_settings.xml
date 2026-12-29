@@ -77,8 +77,10 @@
     <string name="appearance_system_detail">휴대전화가 라이트 모드면 라이트, 다크 모드면 다크</string>
     <string name="appearance_light">항상 라이트</string>
     <string name="appearance_dark">항상 다크</string>
-    <string name="accent_group">강조 색상</string>
+    <string name="accent_group">테마</string>
     <string name="accent_default">기본값</string>
+    <string name="accent_mono">흑백</string>
+    <string name="accent_red">빨강</string>
     <string name="accent_blue">파랑</string>
     <string name="accent_indigo">남색</string>
     <string name="accent_purple">보라</string>

@@ -44,6 +44,7 @@ enum class AppLanguage(val tag: String?, val speechTag: String?) {
     companion object {
         private const val PREFS = "app_language"
         private const val KEY_TAG = "tag"
+        private const val KEY_DEFAULT_APPLIED = "default_applied"
 
         /** 安卓 12 及以前选定的语言;null 表示跟随系统。进程里读一次,换的时候更新。 */
         @Volatile
@@ -135,6 +136,17 @@ enum class AppLanguage(val tag: String?, val speechTag: String?) {
             }
             legacyLoaded = false
             cached = null
+        }
+
+        /**
+         * 第一次启动默认用巴西葡萄牙语。只做一次:之后用户改成「跟随系统」或别的语言都照用户的。
+         * 装上时已经在系统里选了应用语言的,不动。
+         */
+        fun applyInitialDefault(context: Context) {
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            if (prefs.getBoolean(KEY_DEFAULT_APPLIED, false)) return
+            prefs.edit().putBoolean(KEY_DEFAULT_APPLIED, true).commit()
+            if (current(context) == System) set(context, Portuguese)
         }
 
         /** App 启动时调:安卓 12 及以前选了语言时,把进程的默认 Locale(日期、数字的格式)也换成它。 */

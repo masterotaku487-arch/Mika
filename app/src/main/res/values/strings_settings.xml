@@ -92,8 +92,10 @@
     <string name="appearance_system_detail">Light or dark, whichever the phone is in</string>
     <string name="appearance_light">Always light</string>
     <string name="appearance_dark">Always dark</string>
-    <string name="accent_group">Accent color</string>
+    <string name="accent_group">Theme</string>
     <string name="accent_default">Default</string>
+    <string name="accent_mono">Black &amp; white</string>
+    <string name="accent_red">Red</string>
     <string name="accent_blue">Blue</string>
     <string name="accent_indigo">Indigo</string>
     <string name="accent_purple">Purple</string>

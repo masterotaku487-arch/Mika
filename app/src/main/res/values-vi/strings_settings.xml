@@ -77,8 +77,10 @@
     <string name="appearance_system_detail">Sáng hoặc tối, tùy điện thoại đang ở chế độ nào</string>
     <string name="appearance_light">Luôn sáng</string>
     <string name="appearance_dark">Luôn tối</string>
-    <string name="accent_group">Màu nhấn</string>
+    <string name="accent_group">Chủ đề</string>
     <string name="accent_default">Mặc định</string>
+    <string name="accent_mono">Đen trắng</string>
+    <string name="accent_red">Đỏ</string>
     <string name="accent_blue">Xanh dương</string>
     <string name="accent_indigo">Chàm</string>
     <string name="accent_purple">Tím</string>

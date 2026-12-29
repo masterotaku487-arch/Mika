@@ -40,7 +40,7 @@
     <string name="proactive_apps_unreadable">Não foi possível carregar a lista de apps lidos, então agora nenhum é lido. Escolha os apps de novo; o que já foi reunido não é afetado.</string>
     <string name="proactive_apps_unsaved">Não foi possível salvar essa alteração (o armazenamento pode estar cheio). Escolha de novo. Se você escolheu «Não ler», o app já deixou de ser lido.</string>
     <string name="proactive_apps_auto_note">Ao ativar, os apps que costumam receber mensagens já foram escolhidos. Você pode mudar.</string>
-    <string name="proactive_footer">O texto das notificações é enviado ao modelo que você escolheu; o texto original fica guardado criptografado no telefone por até 2 dias.</string>
+    <string name="proactive_footer">O texto das notificações é enviado ao modelo que você escolheu; o texto original fica salvo criptografado no celular por até 2 dias.</string>
     <string name="proactive_apps_title">Quais apps ler</string>
     <string name="proactive_apps_search">Buscar apps</string>
     <string name="proactive_apps_reading">Lendo · %1$d</string>

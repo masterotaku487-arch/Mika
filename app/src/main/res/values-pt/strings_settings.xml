@@ -77,8 +77,10 @@
     <string name="appearance_system_detail">Claro ou escuro, conforme o celular estiver</string>
     <string name="appearance_light">Sempre claro</string>
     <string name="appearance_dark">Sempre escuro</string>
-    <string name="accent_group">Cor de destaque</string>
+    <string name="accent_group">Tema</string>
     <string name="accent_default">Padrão</string>
+    <string name="accent_mono">Preto e branco</string>
+    <string name="accent_red">Vermelho</string>
     <string name="accent_blue">Azul</string>
     <string name="accent_indigo">Índigo</string>
     <string name="accent_purple">Roxo</string>

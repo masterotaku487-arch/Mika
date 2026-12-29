@@ -11,7 +11,7 @@ import com.wangzan101.mika.settings.ThemeAccent
  * 实色只用在强调(主按钮、选中、开关、用户消息)和状态(成功、需要你、出错);图标块一律中性。
  */
 @Immutable
-class MikaColors(
+data class MikaColors(
     /** 页面背景。 */
     val bg: Color,
     /** 卡片、分组。 */
@@ -64,49 +64,32 @@ class MikaColors(
     /** 图表的网格线。 */
     val grid: Color,
     val isDark: Boolean,
+    /** 聊天页 Mika 回答的实色底。 */
+    val chatAnswer: Color,
+    /** 简约列表页的页面底和分组底。 */
+    val plainBg: Color,
+    val plainSurface: Color,
 ) {
     /** 换一种强调色,其余不变;淡底的透明度和原来一样(浅色 10%、深色 16%)。 */
-    fun withAccent(accent: Color, onAccent: Color) = MikaColors(
-        bg = bg, surface = surface, fill = fill, ink = ink, ink2 = ink2, ink3 = ink3, inkSoft = inkSoft, hair = hair, edge = edge,
+    fun withAccent(accent: Color, onAccent: Color) = copy(
         accent = accent, accentSoft = accent.copy(alpha = if (isDark) 0x29 / 255f else 0x1A / 255f), onAccent = onAccent,
-        ok = ok, okSoft = okSoft, warn = warn, warnSolid = warnSolid, warnSoft = warnSoft, bad = bad, badSoft = badSoft,
-        neutralSoft = neutralSoft, answer = answer, greySoft = greySoft, glass = glass, glassEdge = glassEdge,
-        cardShadow = cardShadow, floatShadow = floatShadow, thumb = thumb, series = series, seriesOther = seriesOther,
-        grid = grid, isDark = isDark,
     )
 
     /**
      * 聊天页用的颜色:浅色下页面是纯白,Mika 的回答是浅灰实色气泡,用户气泡是实色淡强调色;
      * 深色下回答是比页面亮一级的实色。实色不叠透明黑,避免发灰发脏。
      */
-    fun forChat(): MikaColors {
-        val page = if (isDark) bg else surface
-        return MikaColors(
-            bg = page, surface = surface, fill = fill, ink = ink, ink2 = ink2, ink3 = ink3, inkSoft = inkSoft, hair = hair, edge = edge,
-            accent = accent, accentSoft = accentSoft, onAccent = onAccent,
-            ok = ok, okSoft = okSoft, warn = warn, warnSolid = warnSolid, warnSoft = warnSoft, bad = bad, badSoft = badSoft,
-            neutralSoft = neutralSoft, answer = if (isDark) Color(0xFF1C1C1F) else Color(0xFFF4F5F7), greySoft = greySoft,
-            glass = if (isDark) glass else Color(0xF5FFFFFF), glassEdge = glassEdge,
-            cardShadow = cardShadow, floatShadow = floatShadow, thumb = thumb, series = series, seriesOther = seriesOther,
-            grid = grid, isDark = isDark,
-        )
-    }
+    fun forChat(): MikaColors = copy(
+        bg = if (isDark) bg else surface,
+        answer = chatAnswer,
+        glass = if (isDark) glass else Color(0xF5FFFFFF),
+    )
 
     /**
-     * 简约列表页(设置、AI 电话)的配色:浅灰页面上放纯白分组,分组不描边不投影。
-     * 深色下页面纯黑,分组深灰。
+     * 简约列表页(设置、AI 电话)的配色:浅色页面上放纯白分组,分组不描边不投影。
+     * 深色下页面最深,分组亮一级。
      */
-    fun forPlainList(): MikaColors = MikaColors(
-        bg = if (isDark) Color(0xFF000000) else Color(0xFFF2F2F4),
-        surface = if (isDark) Color(0xFF1C1C1E) else Color(0xFFFFFFFF),
-        fill = fill, ink = ink, ink2 = ink2, ink3 = ink3, inkSoft = inkSoft, hair = hair,
-        edge = Color.Transparent,
-        accent = accent, accentSoft = accentSoft, onAccent = onAccent,
-        ok = ok, okSoft = okSoft, warn = warn, warnSolid = warnSolid, warnSoft = warnSoft, bad = bad, badSoft = badSoft,
-        neutralSoft = neutralSoft, answer = answer, greySoft = greySoft, glass = glass, glassEdge = glassEdge,
-        cardShadow = Color.Transparent, floatShadow = floatShadow, thumb = thumb, series = series, seriesOther = seriesOther,
-        grid = grid, isDark = isDark,
-    )
+    fun forPlainList(): MikaColors = copy(bg = plainBg, surface = plainSurface, edge = Color.Transparent, cardShadow = Color.Transparent)
 
     /** 用户气泡的底:淡强调色压成实色。 */
     val userBubble: Color
@@ -114,17 +97,17 @@ class MikaColors(
 }
 
 val LightColors = MikaColors(
-    bg = Color(0xFFF7F7F8),
+    bg = Color(0xFFF5F5F5),
     surface = Color(0xFFFFFFFF),
     fill = Color(0x0A000000),
-    ink = Color(0xFF1C1C1E),
-    ink2 = Color(0xFF5F6068),
-    ink3 = Color(0xFF9A9BA3),
-    inkSoft = Color(0xFF4A4A50),
+    ink = Color(0xFF111111),
+    ink2 = Color(0xFF5E5E5E),
+    ink3 = Color(0xFF9A9A9A),
+    inkSoft = Color(0xFF444444),
     hair = Color(0x12000000),
     edge = Color(0x0D000000),
-    accent = Color(0xFF0A7CFF),
-    accentSoft = Color(0x1A0A7CFF),
+    accent = Color(0xFF000000),
+    accentSoft = Color(0x1A000000),
     onAccent = Color(0xFFFFFFFF),
     ok = Color(0xFF1F9D55),
     okSoft = Color(0x1F1F9D55),
@@ -145,21 +128,24 @@ val LightColors = MikaColors(
     seriesOther = Color(0xFFB4B5BC),
     grid = Color(0x0F000000),
     isDark = false,
+    chatAnswer = Color(0xFFF4F4F4),
+    plainBg = Color(0xFFF2F2F2),
+    plainSurface = Color(0xFFFFFFFF),
 )
 
 val DarkColors = MikaColors(
-    bg = Color(0xFF0E0E10),
-    surface = Color(0xFF1A1A1D),
+    bg = Color(0xFF000000),
+    surface = Color(0xFF141414),
     fill = Color(0x0FFFFFFF),
-    ink = Color(0xFFF2F2F4),
-    ink2 = Color(0xFFA4A5AD),
-    ink3 = Color(0xFF6C6D75),
-    inkSoft = Color(0xFFC6C6CD),
+    ink = Color(0xFFF5F5F5),
+    ink2 = Color(0xFFA6A6A6),
+    ink3 = Color(0xFF6E6E6E),
+    inkSoft = Color(0xFFC8C8C8),
     hair = Color(0x14FFFFFF),
     edge = Color(0x0FFFFFFF),
-    accent = Color(0xFF3D97FF),
-    accentSoft = Color(0x293D97FF),
-    onAccent = Color(0xFFFFFFFF),
+    accent = Color(0xFFFFFFFF),
+    accentSoft = Color(0x29FFFFFF),
+    onAccent = Color(0xFF000000),
     ok = Color(0xFF3CCF7A),
     okSoft = Color(0x243CCF7A),
     warn = Color(0xFFFFB340),
@@ -170,7 +156,7 @@ val DarkColors = MikaColors(
     neutralSoft = Color(0x12FFFFFF),
     answer = Color(0x0DFFFFFF),
     greySoft = Color(0x38767680),
-    glass = Color(0xB81A1A1D),
+    glass = Color(0xB8141414),
     glassEdge = Color(0x14FFFFFF),
     cardShadow = Color.Transparent,
     floatShadow = Color(0xFF000000),
@@ -179,14 +165,52 @@ val DarkColors = MikaColors(
     seriesOther = Color(0xFF5A5B62),
     grid = Color(0x12FFFFFF),
     isDark = true,
+    chatAnswer = Color(0xFF1C1C1C),
+    plainBg = Color(0xFF000000),
+    plainSurface = Color(0xFF1C1C1C),
 )
 
-/** 按深浅色和强调色取整套颜色。蓝色就是 [LightColors] / [DarkColors] 本身;别的颜色只换强调色那三项。 */
+/** 红色主题:页面、卡片带一点红,强调色是红。 */
+val RedLightColors = LightColors.copy(
+    bg = Color(0xFFFFF4F4),
+    ink = Color(0xFF1F1011),
+    ink2 = Color(0xFF6B5456),
+    ink3 = Color(0xFFA58F91),
+    inkSoft = Color(0xFF4E393B),
+    hair = Color(0x1F8E0B1F),
+    edge = Color(0x148E0B1F),
+    accent = Color(0xFFC8102E),
+    accentSoft = Color(0x1AC8102E),
+    chatAnswer = Color(0xFFFBECEE),
+    plainBg = Color(0xFFFBEDEE),
+)
+
+val RedDarkColors = DarkColors.copy(
+    bg = Color(0xFF12060A),
+    surface = Color(0xFF210D12),
+    ink = Color(0xFFF8EEEF),
+    ink2 = Color(0xFFC0A3A7),
+    ink3 = Color(0xFF85696D),
+    inkSoft = Color(0xFFDCC8CA),
+    hair = Color(0x24FF6B78),
+    edge = Color(0x1AFF6B78),
+    accent = Color(0xFFFF3B4E),
+    accentSoft = Color(0x29FF3B4E),
+    onAccent = Color(0xFFFFFFFF),
+    glass = Color(0xB8210D12),
+    chatAnswer = Color(0xFF261116),
+    plainBg = Color(0xFF12060A),
+    plainSurface = Color(0xFF241015),
+)
+
+/** 按深浅色和主题色取整套颜色。黑白就是 [LightColors] / [DarkColors];红色是整套红色主题;别的颜色只换强调色那三项。 */
 fun palette(dark: Boolean, accent: ThemeAccent): MikaColors {
     val base = if (dark) DarkColors else LightColors
-    if (accent == ThemeAccent.Blue) return base
-    val (color, on) = accentTone(accent, dark)
-    return base.withAccent(color, on)
+    return when (accent) {
+        ThemeAccent.Mono -> base
+        ThemeAccent.Red -> if (dark) RedDarkColors else RedLightColors
+        else -> accentTone(accent, dark).let { (color, on) -> base.withAccent(color, on) }
+    }
 }
 
 /**
@@ -194,7 +218,9 @@ fun palette(dark: Boolean, accent: ThemeAccent): MikaColors {
  * 文字的对比度不低于默认蓝色,和页面背景的对比度不低于 3:1(见 `AccentPaletteTest`)。
  */
 fun accentTone(accent: ThemeAccent, dark: Boolean): Pair<Color, Color> = when (accent) {
-    ThemeAccent.Blue -> (if (dark) DarkColors else LightColors).let { it.accent to it.onAccent }
+    ThemeAccent.Mono -> (if (dark) DarkColors else LightColors).let { it.accent to it.onAccent }
+    ThemeAccent.Red -> (if (dark) RedDarkColors else RedLightColors).let { it.accent to it.onAccent }
+    ThemeAccent.Blue -> Color(if (dark) 0xFF3D97FF else 0xFF0A7CFF) to Color.White
     ThemeAccent.Indigo -> Color(if (dark) 0xFF7D7AFF else 0xFF5856D6) to Color.White
     ThemeAccent.Purple -> Color(if (dark) 0xFFBF5AF2 else 0xFF9B3FD9) to Color.White
     ThemeAccent.Pink -> Color(if (dark) 0xFFFF4F80 else 0xFFE0306A) to Color.White

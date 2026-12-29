@@ -544,7 +544,10 @@ class MikaApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         // 清上次进程留下的东西、一次性整理:后台各自跑,一件失败不影响别的(清单见 StartupChores)
         runStartupChores(scope, startupChores())
         // 界面以外的文字(通知、服务、悬浮胶囊)按 App 语言取
-        t.step("app language") { AppLanguage.applyDefaultLocale(this) }
+        t.step("app language") {
+            AppLanguage.applyInitialDefault(this)
+            AppLanguage.applyDefaultLocale(this)
+        }
         UiText.source = ResourceTexts { AppLanguage.resources(this) }
         // core 的任务失败、停止原因按失败码取当前语言的文案
         com.wangzan101.mika.core.agent.FailureTexts.localized = { com.wangzan101.mika.task.failureText(it) }

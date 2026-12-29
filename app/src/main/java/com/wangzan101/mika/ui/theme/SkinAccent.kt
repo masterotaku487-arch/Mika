@@ -1,6 +1,7 @@
 package com.wangzan101.mika.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import com.wangzan101.mika.settings.ThemeAccent
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -52,11 +53,12 @@ object SkinAccent {
 
     /**
      * 用色相 [hue] 做强调色,返回(强调色, 上面的文字色)。
-     * 上面白字的对比度不低于默认蓝色,和页面背景的对比度不低于 3:1;实在调不出来时用默认蓝色。
+     * 上面白字的对比度不低于默认蓝色,和页面背景的对比度不低于 3:1;实在调不出来时用蓝色。
      */
     fun tone(hue: Float, dark: Boolean): Pair<Color, Color> {
         val base = if (dark) DarkColors else LightColors
-        val floor = contrast(base.accent, base.onAccent)
+        val (fallback, onFallback) = accentTone(ThemeAccent.Blue, dark)
+        val floor = contrast(fallback, onFallback)
         // 从亮往暗找第一个白字够清楚的;深色下再要求比页面背景亮得够
         var l = if (dark) 0.70f else 0.60f
         while (l >= 0.15f) {
@@ -64,7 +66,7 @@ object SkinAccent {
             if (contrast(c, Color.White) >= floor && contrast(c, base.bg) >= 3.0) return c to Color.White
             l -= 0.01f
         }
-        return base.accent to base.onAccent
+        return fallback to onFallback
     }
 
     private fun hueOf(r: Float, g: Float, b: Float, hi: Float, lo: Float): Float {
