@@ -110,4 +110,10 @@
     <string name="tool_task_memory_timeline">檢視以前任務的步驟</string>
     <string name="tool_task_memory_step">檢視以前任務的一步</string>
     <string name="tool_update_directory_description">更新目錄說明</string>
+    <string name="tool_roku_devices">Find TVs</string>
+    <string name="tool_roku_connect">Connect TV</string>
+    <string name="tool_roku_control">Control TV</string>
+    <string name="roku_confirm">Allow Mika to control the TV “%1$s” (%2$s)? Later commands won’t ask again.</string>
+    <string name="roku_confirm_yes">Allow</string>
+    <string name="roku_confirm_no">Cancel</string>
 </resources>

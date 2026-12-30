@@ -38,6 +38,7 @@ enum class Verb {
     MiniAppOpen, MiniAppQuery, MiniAppRun, MiniAppUndo, MiniAppSave,
     RootCommand,
     Skydive,
+    RokuDevices, RokuConnect, RokuControl,
     CallState, CallDial, CallAnswer, CallHangup, CallTakeover,
     Wait, AskUser, RequestConfirmation, HandToUser, HandleObstacle, EndNotDone,
     KnowledgeSearch, KnowledgeRead, SkillSearch, SkillRead, SkillSave, SkillImport, MemorySearch, MemorySave, MemoryEdit, ProfileEdit, HistoryRead, NoticesRead, WebSearch, WebFetch, ChannelSendOwner,

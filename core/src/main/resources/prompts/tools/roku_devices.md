@@ -1,0 +1,1 @@
+Find Roku TVs and players on the same Wi-Fi network as the phone. Returns name, IP, model and whether it is a TV, plus the TV the user already authorized. Show the user what was found and let them choose.

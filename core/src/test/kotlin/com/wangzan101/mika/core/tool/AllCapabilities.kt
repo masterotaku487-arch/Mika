@@ -24,7 +24,13 @@ import com.wangzan101.mika.core.model.TtsResponse
 import kotlinx.serialization.json.JsonObject
 
 /** 每个能力都给了端口的工具分发器(端口不真做事,读类调用碰到会报错):要看全部工具、全部组的测试用。 */
-internal fun allCapabilitiesDispatcher() = toolDispatcher(FakeScreen(), web = FakeWebPort(), sandbox = FakeSandbox(), workspace = { "w" }, audio = NoAudioPort, audioSaveEnabled = true, audioSpeakTool = true, transcribe = NoTranscribePort,
+internal fun allCapabilitiesDispatcher() = toolDispatcher(FakeScreen(), roku = object : com.wangzan101.mika.core.cap.roku.RokuPort {
+            override fun saved(): com.wangzan101.mika.core.cap.roku.RokuDevice? = null
+            override fun save(device: com.wangzan101.mika.core.cap.roku.RokuDevice?) {}
+            override fun confirmPrompt(device: com.wangzan101.mika.core.cap.roku.RokuDevice) = ""
+            override val confirmYes = "yes"
+            override val confirmNo = "no"
+        }, web = FakeWebPort(), sandbox = FakeSandbox(), workspace = { "w" }, audio = NoAudioPort, audioSaveEnabled = true, audioSpeakTool = true, transcribe = NoTranscribePort,
             image = NoImagePort, imageSaveEnabled = true, video = NoVideoPort, videoGeneration = NoVideoGeneration, root = object : com.wangzan101.mika.core.cap.root.RootPort {
             override suspend fun run(command: String, timeoutMs: Long) = com.wangzan101.mika.core.cap.root.RootRun.Unavailable
         }, deviceFiles = object : com.wangzan101.mika.core.cap.devicefiles.DeviceFilesPort {

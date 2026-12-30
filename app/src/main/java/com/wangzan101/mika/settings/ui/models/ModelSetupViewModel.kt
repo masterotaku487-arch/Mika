@@ -154,7 +154,7 @@ class ModelSetupViewModel(
 
     companion object {
         /** 用户指定模型的试调用最多等多久。 */
-        const val PROBE_TIMEOUT_MS = 20_000L
+        const val PROBE_TIMEOUT_MS = 60_000L
 
         /** 自定义服务商的名字最多几个字(服务商列表一行放得下)。 */
         const val MAX_NAME = 32

@@ -175,6 +175,7 @@ internal suspend fun TaskRun.assembleTools(a: RunAssembly, m: RunModels, ph: Run
             !conditionCheck && (service.application as MikaApp).calls.settings.state.value.enabled
         },
         // settings_list、settings_set 一直给;能改的只有 SelfConfigImpl 列出的几项可逆偏好
+        roku = com.wangzan101.mika.settings.RokuSettings(service).takeIf { !conditionCheck },
         selfConfig = com.wangzan101.mika.settings.SelfConfigImpl(FeatureFlags.get(service)),
         stableRefs = true, inlineScreen = true,
         adaptiveVision = true,

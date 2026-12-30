@@ -110,4 +110,10 @@
     <string name="tool_task_memory_timeline">Leer los pasos de una tarea anterior</string>
     <string name="tool_task_memory_step">Leer un paso de una tarea anterior</string>
     <string name="tool_update_directory_description">Actualizar descripción de carpeta</string>
+    <string name="tool_roku_devices">Find TVs</string>
+    <string name="tool_roku_connect">Connect TV</string>
+    <string name="tool_roku_control">Control TV</string>
+    <string name="roku_confirm">Allow Mika to control the TV “%1$s” (%2$s)? Later commands won’t ask again.</string>
+    <string name="roku_confirm_yes">Allow</string>
+    <string name="roku_confirm_no">Cancel</string>
 </resources>
