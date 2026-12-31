@@ -110,10 +110,10 @@
     <string name="tool_task_memory_timeline">查看以前任务的步骤</string>
     <string name="tool_task_memory_step">查看以前任务的一步</string>
     <string name="tool_update_directory_description">更新目录说明</string>
-    <string name="tool_roku_devices">Find TVs</string>
-    <string name="tool_roku_connect">Connect TV</string>
-    <string name="tool_roku_control">Control TV</string>
-    <string name="roku_confirm">Allow Mika to control the TV “%1$s” (%2$s)? Later commands won’t ask again.</string>
-    <string name="roku_confirm_yes">Allow</string>
-    <string name="roku_confirm_no">Cancel</string>
+    <string name="tool_roku_devices">查找电视</string>
+    <string name="tool_roku_connect">连接电视</string>
+    <string name="tool_roku_control">控制电视</string>
+    <string name="roku_confirm">允许 Mika 控制电视“%1$s”（%2$s）吗？之后的指令不会再询问。</string>
+    <string name="roku_confirm_yes">允许</string>
+    <string name="roku_confirm_no">取消</string>
 </resources>
