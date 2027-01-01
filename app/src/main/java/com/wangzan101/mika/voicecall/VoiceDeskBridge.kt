@@ -91,6 +91,8 @@ class VoiceDeskBridge(
     override suspend fun deliver(report: DeskReport): Boolean {
         val live = session() ?: return false
         val text = copy(report).ifBlank { return true }
+        // 照念的汇报不一定留在实时模型的上下文里(被打断就更没有):能收背景的先把内容给它,追问时答得上
+        live.sendContext(text)
         val end = CompletableDeferred<Boolean>()
         if (!live.sendNotice(text) { end.complete(it) }) return false
         onSpoken(text)
